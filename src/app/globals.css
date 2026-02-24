@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F0EBE3;
+  --color-wine: #722F37;
+  --color-wine-deep: #4A1A1F;
+  --color-wine-light: #8B3A42;
+  --color-gold: #C9A94E;
+  --color-gold-light: #D4B85A;
+  --color-gold-muted: #B89B3E;
+  --color-forest: #1B3A2D;
+  --color-forest-light: #2A5440;
+  --color-sage: #7A8B6F;
+  --color-terre: #8B7355;
+  --color-terre-light: #A08B6E;
+}
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #1B3A2D;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Elegant scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest);
+}
+
+/* Wine gradient backgrounds */
+.bg-wine-gradient {
+  background: linear-gradient(135deg, #1B3A2D 0%, #2A1A1F 40%, #4A1A1F 70%, #722F37 100%);
+}
+
+.bg-hero-gradient {
+  background: linear-gradient(180deg, rgba(27,58,45,0.95) 0%, rgba(74,26,31,0.9) 50%, rgba(114,47,55,0.85) 100%);
+}
+
+/* Gold shimmer animation */
+@keyframes goldShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-light) 25%, #E8D48B 50%, var(--color-gold-light) 75%, var(--color-gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldShimmer 4s linear infinite;
+}
+
+/* Card hover effects */
+.card-vineyard {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-vineyard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(27, 58, 45, 0.15), 0 8px 16px rgba(114, 47, 55, 0.1);
+}
+
+/* Progress bar animation */
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+.progress-animate {
+  animation: progressFill 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* Stagger animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* Divider ornament */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-muted), transparent);
+}
+
+/* Token badge pulse */
+@keyframes tokenPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 78, 0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(201, 169, 78, 0); }
+}
+
+.token-pulse {
+  animation: tokenPulse 2s ease-in-out infinite;
+}
+
+/* Yield type badges */
+.badge-fixe {
+  background: linear-gradient(135deg, #1B3A2D, #2A5440);
+  color: #FAF7F2;
+}
+
+.badge-variable {
+  background: linear-gradient(135deg, #722F37, #8B3A42);
+  color: #FAF7F2;
+}
+
+.badge-nature {
+  background: linear-gradient(135deg, #8B7355, #A08B6E);
+  color: #FAF7F2;
+}
+
+/* Frosted glass */
+.glass {
+  background: rgba(250, 247, 242, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 169, 78, 0.15);
+}
+
+.glass-dark {
+  background: rgba(27, 58, 45, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 169, 78, 0.2);
+}
+
+/* Input styles */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--color-cream-dark);
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  cursor: pointer;
+  border: 3px solid var(--color-cream);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
